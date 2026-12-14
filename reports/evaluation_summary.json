@@ -1,0 +1,305 @@
+{
+  "champion_model": "Gradient Boosting",
+  "validation_summary": {
+    "total_rows": 7305,
+    "station_count": 5,
+    "date_min": "2022-01-01",
+    "date_max": "2025-12-31",
+    "duplicate_keys": 0,
+    "missing_rates_pct": {
+      "pm25_ugm3": 2.52,
+      "pm10_ugm3": 2.87,
+      "no2_ppb": 2.38,
+      "so2_ppb": 2.49,
+      "co_ppm": 2.59,
+      "o3_ppb": 2.4,
+      "humidity_pct": 2.34,
+      "wind_speed_ms": 2.33,
+      "pressure_hpa": 2.68
+    },
+    "out_of_bounds_clipped": 0
+  },
+  "benchmark_results": [
+    {
+      "model_name": "Ridge Regression",
+      "cv_rmse_mean": 6.807,
+      "cv_rmse_std": 0.837,
+      "cv_mae_mean": 4.512,
+      "cv_r2_mean": 0.9162,
+      "test_rmse": 6.339,
+      "test_mae": 4.392,
+      "test_r2": 0.9283,
+      "train_seconds": 6.73
+    },
+    {
+      "model_name": "Random Forest",
+      "cv_rmse_mean": 5.932,
+      "cv_rmse_std": 0.849,
+      "cv_mae_mean": 3.96,
+      "cv_r2_mean": 0.9356,
+      "test_rmse": 5.325,
+      "test_mae": 3.754,
+      "test_r2": 0.9494,
+      "train_seconds": 13.5
+    },
+    {
+      "model_name": "Gradient Boosting",
+      "cv_rmse_mean": 5.737,
+      "cv_rmse_std": 0.737,
+      "cv_mae_mean": 3.904,
+      "cv_r2_mean": 0.9402,
+      "test_rmse": 5.086,
+      "test_mae": 3.693,
+      "test_r2": 0.9538,
+      "train_seconds": 13.22
+    },
+    {
+      "model_name": "HistGradientBoosting (Tuned)",
+      "cv_rmse_mean": 5.888,
+      "cv_rmse_std": 0.854,
+      "cv_mae_mean": 4.001,
+      "cv_r2_mean": 0.9366,
+      "test_rmse": 5.253,
+      "test_mae": 3.75,
+      "test_r2": 0.9508,
+      "train_seconds": 39.99
+    }
+  ],
+  "test_regression_metrics": {
+    "rmse": 5.086,
+    "mae": 3.693,
+    "median_ae": 2.86,
+    "r2": 0.9538,
+    "mape_pct": 4.7
+  },
+  "test_risk_tier_metrics": {
+    "accuracy": 0.9277,
+    "macro_f1": 0.855,
+    "weighted_f1": 0.9267,
+    "within_one_tier_rate": 1.0,
+    "active_labels": [
+      "Good",
+      "Moderate",
+      "Unhealthy for Sensitive Groups",
+      "Unhealthy"
+    ],
+    "confusion_matrix": [
+      [
+        90,
+        29,
+        0,
+        0
+      ],
+      [
+        13,
+        1283,
+        37,
+        0
+      ],
+      [
+        0,
+        48,
+        311,
+        1
+      ],
+      [
+        0,
+        0,
+        4,
+        9
+      ]
+    ]
+  },
+  "permutation_importance": [
+    {
+      "feature": "pm25_ugm3",
+      "label": "PM2.5 (ug/m3)",
+      "rmse_increase_mean": 23.5858,
+      "rmse_increase_std": 0.3999
+    },
+    {
+      "feature": "pm10_ugm3",
+      "label": "PM10 (ug/m3)",
+      "rmse_increase_mean": 1.8709,
+      "rmse_increase_std": 0.1715
+    },
+    {
+      "feature": "o3_ppb",
+      "label": "O3 (ppb)",
+      "rmse_increase_mean": 1.5518,
+      "rmse_increase_std": 0.0952
+    },
+    {
+      "feature": "no2_ppb",
+      "label": "NO2 (ppb)",
+      "rmse_increase_mean": 0.5963,
+      "rmse_increase_std": 0.0558
+    },
+    {
+      "feature": "precipitation_mm",
+      "label": "Precipitation (mm)",
+      "rmse_increase_mean": 0.2368,
+      "rmse_increase_std": 0.0334
+    },
+    {
+      "feature": "so2_ppb",
+      "label": "SO2 (ppb)",
+      "rmse_increase_mean": 0.1038,
+      "rmse_increase_std": 0.0187
+    },
+    {
+      "feature": "temperature_c",
+      "label": "Temperature (C)",
+      "rmse_increase_mean": 0.1032,
+      "rmse_increase_std": 0.0221
+    },
+    {
+      "feature": "co_ppm",
+      "label": "CO (ppm)",
+      "rmse_increase_mean": 0.0591,
+      "rmse_increase_std": 0.0123
+    },
+    {
+      "feature": "humidity_pct",
+      "label": "Relative Humidity (%)",
+      "rmse_increase_mean": 0.0451,
+      "rmse_increase_std": 0.0149
+    },
+    {
+      "feature": "wind_speed_ms",
+      "label": "Wind Speed (m/s)",
+      "rmse_increase_mean": 0.0438,
+      "rmse_increase_std": 0.0198
+    },
+    {
+      "feature": "date",
+      "label": "Calendar Date",
+      "rmse_increase_mean": 0.021,
+      "rmse_increase_std": 0.0085
+    },
+    {
+      "feature": "pressure_hpa",
+      "label": "Pressure (hPa)",
+      "rmse_increase_mean": 0.014,
+      "rmse_increase_std": 0.0129
+    },
+    {
+      "feature": "station_id",
+      "label": "Station ID",
+      "rmse_increase_mean": 0.0091,
+      "rmse_increase_std": 0.0023
+    },
+    {
+      "feature": "zone_type",
+      "label": "Urban Zone Type",
+      "rmse_increase_mean": 0.0089,
+      "rmse_increase_std": 0.0035
+    }
+  ],
+  "station_summary": [
+    {
+      "station_id": "STN-IND-01",
+      "station_name": "Industrial Corridor",
+      "zone_type": "Industrial",
+      "mean_aqi": 98.33,
+      "median_aqi": 96.0,
+      "p95_aqi": 142.1,
+      "exceedance_pct": 42.3,
+      "mean_pm25": 33.5,
+      "mean_pm10": 72.03,
+      "mean_no2": 39.0,
+      "mean_o3": 31.05
+    },
+    {
+      "station_id": "STN-TRK-02",
+      "station_name": "Central Transit Hub",
+      "zone_type": "Urban Traffic",
+      "mean_aqi": 93.45,
+      "median_aqi": 92.3,
+      "p95_aqi": 130.6,
+      "exceedance_pct": 33.81,
+      "mean_pm25": 30.96,
+      "mean_pm10": 63.97,
+      "mean_no2": 53.92,
+      "mean_o3": 25.81
+    },
+    {
+      "station_id": "STN-COM-04",
+      "station_name": "Downtown Commercial",
+      "zone_type": "Commercial",
+      "mean_aqi": 82.78,
+      "median_aqi": 82.5,
+      "p95_aqi": 113.4,
+      "exceedance_pct": 14.72,
+      "mean_pm25": 26.05,
+      "mean_pm10": 53.5,
+      "mean_no2": 40.03,
+      "mean_o3": 32.7
+    },
+    {
+      "station_id": "STN-RES-03",
+      "station_name": "Northside Residential",
+      "zone_type": "Residential",
+      "mean_aqi": 71.3,
+      "median_aqi": 71.4,
+      "p95_aqi": 93.9,
+      "exceedance_pct": 1.64,
+      "mean_pm25": 20.03,
+      "mean_pm10": 41.05,
+      "mean_no2": 23.16,
+      "mean_o3": 37.1
+    },
+    {
+      "station_id": "STN-CST-05",
+      "station_name": "Harbor Coastal Park",
+      "zone_type": "Coastal Background",
+      "mean_aqi": 58.83,
+      "median_aqi": 58.2,
+      "p95_aqi": 77.6,
+      "exceedance_pct": 1.51,
+      "mean_pm25": 12.35,
+      "mean_pm10": 27.41,
+      "mean_no2": 13.47,
+      "mean_o3": 41.21
+    }
+  ],
+  "risk_distribution_counts": {
+    "Good": 511,
+    "Moderate": 5450,
+    "Unhealthy for Sensitive Groups": 1298,
+    "Unhealthy": 46,
+    "Very Unhealthy": 0,
+    "Hazardous": 0
+  },
+  "dominant_pollutant_all_pct": {
+    "PM2.5": 92.9,
+    "O3": 5.57,
+    "NO2": 1.37,
+    "SO2": 0.16
+  },
+  "dominant_pollutant_exceedance_pct": {
+    "PM2.5": 98.18,
+    "O3": 1.75,
+    "NO2": 0.07
+  },
+  "exceedance_rate_overall_pct": 18.8,
+  "aqi_correlations": {
+    "pm25_ugm3": 0.961,
+    "pm10_ugm3": 0.854,
+    "no2_ppb": 0.619,
+    "so2_ppb": 0.599,
+    "co_ppm": 0.622,
+    "o3_ppb": -0.277,
+    "temperature_c": -0.016,
+    "humidity_pct": -0.358,
+    "wind_speed_ms": -0.501,
+    "pressure_hpa": 0.225,
+    "precipitation_mm": -0.431
+  },
+  "temporal_insights": {
+    "weekday_mean_aqi": 81.56,
+    "weekend_mean_aqi": 79.4,
+    "winter_mean_aqi": 85.42,
+    "summer_mean_aqi": 79.11
+  }
+}

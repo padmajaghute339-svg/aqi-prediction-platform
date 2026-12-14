@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aqi-prediction-platform"
+version = "1.0.0"
+description = "End-to-end machine learning pipeline for urban Air Quality Index (AQI) prediction, pollutant attribution, and technical reporting."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "scikit-learn>=1.5.0",
+    "scipy>=1.13.0",
+    "matplotlib>=3.9.0",
+    "joblib>=1.4.0",
+    "reportlab>=4.2.0",
+    "pillow>=10.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+aqi-ml = "aqi_ml.cli:main"

@@ -1,0 +1,29 @@
+{
+  "project_name": "Urban AQI Predictive Analytics Platform",
+  "version": "1.0.0",
+  "random_state": 42,
+  "data": {
+    "raw_file": "data/raw/air_quality_monitoring.csv",
+    "processed_file": "data/processed/cleaned_air_quality.csv",
+    "start_date": "2022-01-01",
+    "end_date": "2025-12-31",
+    "train_cutoff_date": "2025-01-01"
+  },
+  "training": {
+    "cv_splits": 5,
+    "n_iter_search": 12,
+    "scoring_metric": "neg_root_mean_squared_error",
+    "target_column": "aqi"
+  },
+  "evaluation": {
+    "permutation_repeats": 15,
+    "exceedance_threshold": 100.0
+  },
+  "artifacts": {
+    "model_path": "models/aqi_pipeline.joblib",
+    "metadata_path": "models/model_metadata.json",
+    "evaluation_summary_path": "reports/evaluation_summary.json",
+    "figures_dir": "reports/figures",
+    "pdf_report_path": "reports/AQI_Prediction_Technical_Report.pdf"
+  }
+}
